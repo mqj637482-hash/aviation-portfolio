@@ -1,0 +1,1437 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Qianjun Ma — Aviation Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Syne:wght@400;500;700;800&family=Noto+Serif+SC:wght@300;400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --cream: #f8f5f0;
+  --cream2: #ede9e1;
+  --ink: #141210;
+  --ink2: #2c2825;
+  --warm: #b8956a;
+  --warm2: #8c6340;
+  --blush: #d4bfa8;
+  --muted: #7a736a;
+  --border: rgba(20,18,16,0.1);
+  --white: #ffffff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Noto Serif SC',serif;background:var(--cream);color:var(--ink);overflow-x:hidden}
+::selection{background:var(--warm);color:var(--white)}
+img{display:block;width:100%;height:100%;object-fit:cover}
+
+/* ─── LANG TOGGLE ─── */
+.lang-btn{
+  font-family:'Syne',sans-serif;font-size:0.62rem;
+  letter-spacing:0.14em;text-transform:uppercase;
+  padding:5px 12px;border:1px solid rgba(255,255,255,0.3);
+  background:transparent;color:rgba(255,255,255,0.7);
+  cursor:pointer;transition:all 0.2s;
+}
+.lang-btn:hover{border-color:rgba(255,255,255,0.7);color:var(--white)}
+nav.scrolled .lang-btn{border-color:var(--border);color:var(--muted)}
+nav.scrolled .lang-btn:hover{border-color:var(--ink);color:var(--ink)}
+.platform-links{display:flex;flex-direction:column;gap:10px;margin-top:2rem}
+.platform-link{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:12px 16px;border:1px solid var(--border);
+  text-decoration:none;color:var(--ink);transition:all 0.2s;
+}
+.platform-link:hover{border-color:var(--warm);background:rgba(184,149,106,0.06)}
+.platform-link-name{font-family:'Cormorant Garamond',serif;font-size:1rem;font-weight:400;}
+.platform-link-url{font-family:'Syne',sans-serif;font-size:0.58rem;letter-spacing:0.1em;color:var(--muted);}
+.platform-link-arrow{font-family:'Syne',sans-serif;font-size:0.6rem;letter-spacing:0.15em;color:var(--warm);}
+
+/* ─── CURSOR ─── */
+.cursor{width:8px;height:8px;background:var(--warm);border-radius:50%;position:fixed;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);transition:transform 0.1s,width 0.3s,height 0.3s;mix-blend-mode:multiply}
+.cursor.expand{width:40px;height:40px;opacity:0.3}
+
+/* ─── NAV ─── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:500;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 3rem;height:70px;
+  transition:background 0.4s, backdrop-filter 0.4s;
+}
+nav.scrolled{
+  background:rgba(248,245,240,0.94);
+  backdrop-filter:blur(16px);
+  border-bottom:0.5px solid var(--border);
+}
+.nav-brand{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.35rem;font-weight:300;
+  letter-spacing:0.22em;text-transform:uppercase;
+  color:var(--white);text-decoration:none;cursor:pointer;
+  transition:color 0.4s;
+  font-style:italic;
+}
+nav.scrolled .nav-brand{color:var(--ink)}
+.nav-right{display:flex;align-items:center;gap:2.5rem}
+.nav-link{
+  font-family:'Syne',sans-serif;font-size:0.68rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  color:rgba(255,255,255,0.7);text-decoration:none;cursor:pointer;
+  transition:color 0.3s;
+}
+.nav-link:hover{color:var(--white)}
+nav.scrolled .nav-link{color:var(--muted)}
+nav.scrolled .nav-link:hover{color:var(--ink)}
+.nav-cart-btn{
+  font-family:'Syne',sans-serif;font-size:0.65rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:8px 18px;
+  border:1px solid rgba(255,255,255,0.4);
+  border-radius:0;cursor:pointer;
+  background:transparent;color:rgba(255,255,255,0.85);
+  transition:all 0.3s;display:flex;align-items:center;gap:8px;
+}
+.nav-cart-btn:hover{background:rgba(255,255,255,0.15)}
+nav.scrolled .nav-cart-btn{border-color:var(--border);color:var(--ink)}
+nav.scrolled .nav-cart-btn:hover{background:var(--ink);color:var(--cream)}
+.cart-pill{
+  background:var(--warm);color:var(--white);
+  border-radius:99px;font-size:0.58rem;
+  padding:1px 7px;display:none;
+}
+.cart-pill.on{display:inline}
+
+/* ─── PAGES ─── */
+.page{display:none;min-height:100vh}
+.page.active{display:block}
+
+/* ═══════════════════════════════
+   HOME
+═══════════════════════════════ */
+.hero{
+  height:100vh;position:relative;overflow:hidden;
+  display:flex;flex-direction:column;justify-content:flex-end;
+}
+.hero-bg-wrap{
+  position:absolute;inset:0;background:var(--ink2);
+  display:flex;align-items:center;justify-content:center;
+}
+.hero-bg-emoji{
+  font-size:55vw;opacity:0.035;
+  user-select:none;pointer-events:none;
+  filter:blur(2px);
+  animation:slowFloat 20s ease-in-out infinite;
+}
+@keyframes slowFloat{
+  0%,100%{transform:translateY(0) rotate(-8deg)}
+  50%{transform:translateY(-30px) rotate(-5deg)}
+}
+.hero-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top, rgba(14,11,8,0.92) 0%, rgba(14,11,8,0.3) 55%, transparent 100%);
+}
+.hero-content{
+  position:relative;z-index:2;
+  padding:0 3rem 4rem;
+  display:grid;grid-template-columns:1fr auto;
+  align-items:flex-end;gap:3rem;
+}
+.hero-left{}
+.hero-eyebrow{
+  font-family:'Syne',sans-serif;font-size:0.65rem;
+  letter-spacing:0.3em;text-transform:uppercase;
+  color:var(--warm);margin-bottom:1.4rem;
+  display:flex;align-items:center;gap:12px;
+}
+.hero-eyebrow::before{content:'';display:block;width:32px;height:1px;background:var(--warm)}
+.hero-headline{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(4rem,9vw,8.5rem);
+  font-weight:300;line-height:0.9;
+  color:var(--cream);letter-spacing:-0.01em;
+  margin-bottom:2rem;
+}
+.hero-headline em{font-style:italic;color:var(--warm)}
+.hero-body{
+  font-family:'Syne',sans-serif;font-size:0.78rem;
+  letter-spacing:0.06em;line-height:2;
+  color:rgba(248,245,240,0.55);
+  max-width:380px;margin-bottom:2.5rem;
+}
+.hero-actions{display:flex;gap:1rem;align-items:center}
+.btn-hero-main{
+  font-family:'Syne',sans-serif;font-size:0.7rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  padding:14px 32px;
+  background:var(--warm);color:var(--white);
+  border:none;cursor:pointer;transition:background 0.2s;
+}
+.btn-hero-main:hover{background:var(--warm2)}
+.btn-hero-ghost{
+  font-family:'Syne',sans-serif;font-size:0.7rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  padding:14px 28px;
+  background:transparent;
+  color:rgba(248,245,240,0.65);
+  border:1px solid rgba(248,245,240,0.2);
+  cursor:pointer;transition:all 0.2s;
+}
+.btn-hero-ghost:hover{border-color:rgba(248,245,240,0.6);color:var(--cream)}
+.hero-right{
+  display:flex;flex-direction:column;align-items:flex-end;gap:2rem;
+  padding-bottom:0.3rem;
+}
+.hero-stat{text-align:right}
+.hero-stat-num{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.2rem;font-weight:300;
+  color:var(--cream);line-height:1;
+}
+.hero-stat-label{
+  font-family:'Syne',sans-serif;font-size:0.58rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(248,245,240,0.3);margin-top:2px;
+}
+.hero-scroll{
+  position:absolute;bottom:1.8rem;left:50%;transform:translateX(-50%);
+  z-index:2;display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-family:'Syne',sans-serif;font-size:0.55rem;
+  letter-spacing:0.25em;text-transform:uppercase;
+  color:rgba(248,245,240,0.3);cursor:pointer;
+}
+.scroll-line{width:1px;height:40px;background:linear-gradient(to bottom,rgba(248,245,240,0.3),transparent);animation:scrollPulse 2s ease-in-out infinite}
+@keyframes scrollPulse{0%,100%{opacity:0.3}50%{opacity:0.8}}
+
+/* featured strip below hero */
+.featured-strip{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  border-top:1px solid var(--border);
+}
+.strip-item{
+  padding:2.5rem 2.5rem;
+  border-right:0.5px solid var(--border);
+  cursor:pointer;transition:background 0.2s;
+}
+.strip-item:last-child{border-right:none}
+.strip-item:hover{background:var(--cream2)}
+.strip-label{
+  font-family:'Syne',sans-serif;font-size:0.6rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--warm);margin-bottom:0.8rem;
+}
+.strip-aircraft{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.45rem;font-weight:300;
+  letter-spacing:0.02em;margin-bottom:0.3rem;
+}
+.strip-location{
+  font-family:'Syne',sans-serif;font-size:0.62rem;
+  letter-spacing:0.1em;color:var(--muted);
+}
+.strip-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.1rem;font-style:italic;
+  color:var(--warm);margin-top:1rem;
+}
+
+/* ═══════════════════════════════
+   GALLERY
+═══════════════════════════════ */
+.gallery-header{
+  padding:6rem 3rem 2rem;
+  display:flex;align-items:flex-end;justify-content:space-between;
+  border-bottom:0.5px solid var(--border);
+}
+.gallery-header-left h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:4.5rem;font-weight:300;
+  letter-spacing:0.01em;line-height:1;margin-bottom:0.5rem;
+}
+.gallery-header-left h1 em{font-style:italic;color:var(--warm)}
+.gallery-count{
+  font-family:'Syne',sans-serif;font-size:0.65rem;
+  letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;
+}
+.filter-row{
+  display:flex;gap:0.4rem;padding:1.2rem 3rem;
+  border-bottom:0.5px solid var(--border);
+  overflow-x:auto;
+}
+.fbtn{
+  font-family:'Syne',sans-serif;font-size:0.62rem;
+  letter-spacing:0.14em;text-transform:uppercase;
+  padding:7px 18px;border:1px solid var(--border);
+  background:none;color:var(--muted);cursor:pointer;transition:all 0.15s;
+}
+.fbtn:hover,.fbtn.on{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+
+/* Masonry-style grid */
+.photo-grid{
+  columns:3;column-gap:1px;
+  background:var(--border);
+  border-top:1px solid var(--border);
+}
+@media(max-width:900px){.photo-grid{columns:2}}
+@media(max-width:560px){.photo-grid{columns:1}}
+.photo-card{
+  break-inside:avoid;
+  background:var(--cream);
+  cursor:pointer;
+  position:relative;overflow:hidden;
+  margin-bottom:1px;
+  animation:fadeIn 0.6s ease both;
+}
+@keyframes fadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.photo-img{
+  width:100%;aspect-ratio:4/3;
+  background:var(--cream2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:6rem;overflow:hidden;position:relative;
+  transition:transform 0.5s cubic-bezier(0.25,0.46,0.45,0.94);
+}
+.photo-card:nth-child(3n+2) .photo-img{aspect-ratio:3/4}
+.photo-card:nth-child(5n+3) .photo-img{aspect-ratio:16/9}
+.photo-card:hover .photo-img{transform:scale(1.04)}
+.photo-hover-overlay{
+  position:absolute;inset:0;
+  background:linear-gradient(to top,rgba(14,11,8,0.8) 0%,transparent 50%);
+  opacity:0;transition:opacity 0.4s;
+  display:flex;flex-direction:column;justify-content:flex-end;padding:1.5rem;
+}
+.photo-card:hover .photo-hover-overlay{opacity:1}
+.hover-cta{
+  font-family:'Syne',sans-serif;font-size:0.65rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--cream);
+}
+.photo-type-tag{
+  position:absolute;top:14px;left:14px;
+  font-family:'Syne',sans-serif;font-size:0.55rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:4px 10px;
+}
+.tag-d{background:rgba(14,11,8,0.75);color:var(--cream)}
+.tag-p{background:rgba(140,99,64,0.9);color:var(--white)}
+.tag-b{background:rgba(184,149,106,0.9);color:var(--ink)}
+.photo-info{
+  padding:1.2rem 1.4rem 1.4rem;
+  border-top:0.5px solid var(--border);
+}
+.photo-aircraft-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.2rem;font-weight:400;letter-spacing:0.02em;
+  margin-bottom:3px;
+}
+.photo-where-when{
+  font-family:'Syne',sans-serif;font-size:0.6rem;
+  letter-spacing:0.1em;color:var(--muted);margin-bottom:1rem;
+}
+.photo-foot{display:flex;align-items:center;justify-content:space-between}
+.photo-price-tag{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.25rem;font-style:italic;color:var(--warm);
+}
+.photo-price-tag small{
+  font-family:'Syne',sans-serif;font-size:0.55rem;
+  font-style:normal;color:var(--muted);letter-spacing:0.1em;margin-left:3px;
+}
+.quick-add{
+  font-family:'Syne',sans-serif;font-size:0.6rem;
+  letter-spacing:0.12em;text-transform:uppercase;
+  padding:8px 16px;background:var(--ink);
+  color:var(--cream);border:none;cursor:pointer;transition:background 0.15s;
+}
+.quick-add:hover{background:var(--ink2)}
+.quick-add.done{background:var(--warm)}
+
+/* ═══════════════════════════════
+   LIGHTBOX
+═══════════════════════════════ */
+.lb{
+  display:none;position:fixed;inset:0;z-index:600;
+  background:rgba(14,11,8,0.97);overflow-y:auto;
+}
+.lb.open{display:block}
+.lb-close{
+  position:fixed;top:1.8rem;right:2.5rem;z-index:10;
+  font-family:'Syne',sans-serif;font-size:0.62rem;
+  letter-spacing:0.2em;text-transform:uppercase;
+  color:rgba(248,245,240,0.4);cursor:pointer;transition:color 0.2s;
+}
+.lb-close:hover{color:var(--cream)}
+.lb-grid{display:grid;grid-template-columns:1fr 400px;min-height:100vh}
+.lb-left{
+  display:flex;align-items:center;justify-content:center;
+  background:#0e0b08;padding:4rem;min-height:100vh;
+}
+.lb-img-wrap{
+  width:100%;max-height:85vh;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14rem;
+}
+.lb-right{
+  background:var(--cream);padding:5rem 2.5rem 3rem;
+  display:flex;flex-direction:column;overflow-y:auto;
+}
+.lb-issue{
+  font-family:'Syne',sans-serif;font-size:0.6rem;
+  letter-spacing:0.25em;text-transform:uppercase;color:var(--warm);
+  margin-bottom:0.8rem;display:flex;align-items:center;gap:10px;
+}
+.lb-issue::before{content:'';display:block;width:24px;height:1px;background:var(--warm)}
+.lb-h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.2rem;font-weight:300;letter-spacing:0.01em;
+  line-height:1.15;margin-bottom:0.4rem;
+}
+.lb-h1 em{font-style:italic;color:var(--warm)}
+.lb-airline{
+  font-family:'Syne',sans-serif;font-size:0.68rem;
+  letter-spacing:0.1em;color:var(--muted);margin-bottom:2rem;
+}
+/* specs table */
+.lb-specs-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:8px;margin-bottom:1.8rem;
+}
+.lb-spec{
+  padding:10px 12px;
+  background:var(--cream2);
+}
+.lb-spec-k{
+  font-family:'Syne',sans-serif;font-size:0.55rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:4px;
+}
+.lb-spec-v{
+  font-family:'Cormorant Garamond',serif;
+  font-size:0.95rem;font-weight:400;
+}
+.lb-spec.w2{grid-column:1/-1}
+.lb-divider{height:0.5px;background:var(--border);margin:1.2rem 0}
+.lb-story{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-weight:300;line-height:1.9;
+  color:var(--muted);flex:1;margin-bottom:1.8rem;
+  font-style:italic;
+}
+.lb-purchase-label{
+  font-family:'Syne',sans-serif;font-size:0.6rem;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:0.8rem;
+}
+.lb-opts{display:flex;flex-direction:column;gap:6px;margin-bottom:1rem}
+.lb-opt{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:11px 14px;border:1px solid var(--border);cursor:pointer;transition:all 0.15s;
+}
+.lb-opt:hover,.lb-opt.sel{border-color:var(--ink);background:var(--ink);color:var(--cream)}
+.lb-opt-name{font-family:'Syne',sans-serif;font-size:0.68rem;letter-spacing:0.08em}
+.lb-opt-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-style:italic;
+}
+.lb-add{
+  width:100%;padding:15px;
+  font-family:'Syne',sans-serif;font-size:0.7rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  background:var(--warm);color:var(--white);border:none;cursor:pointer;transition:background 0.2s;
+}
+.lb-add:hover{background:var(--warm2)}
+
+/* ═══════════════════════════════
+   CART
+═══════════════════════════════ */
+.cart-wrap{display:grid;grid-template-columns:1fr 400px;min-height:calc(100vh - 70px)}
+.cart-main{padding:4rem 3rem;border-right:0.5px solid var(--border)}
+.cart-main h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;font-weight:300;
+  letter-spacing:0.02em;margin-bottom:2.5rem;
+}
+.cart-main h1 em{font-style:italic;color:var(--warm)}
+.c-item{
+  display:grid;grid-template-columns:80px 1fr auto;
+  gap:1.2rem;padding:1.5rem 0;
+  border-bottom:0.5px solid var(--border);align-items:start;
+}
+.c-thumb{
+  width:80px;height:60px;background:var(--cream2);
+  display:flex;align-items:center;justify-content:center;font-size:2rem;overflow:hidden;
+}
+.c-info h4{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.15rem;font-weight:400;margin-bottom:3px;
+}
+.c-info p{
+  font-family:'Syne',sans-serif;font-size:0.6rem;
+  letter-spacing:0.1em;color:var(--muted);margin-bottom:8px;
+}
+.c-type-tag{
+  font-family:'Syne',sans-serif;font-size:0.55rem;
+  letter-spacing:0.1em;text-transform:uppercase;
+  padding:3px 8px;border:1px solid var(--border);color:var(--muted);
+  display:inline-block;
+}
+.c-right{text-align:right}
+.c-price{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.3rem;font-style:italic;color:var(--warm);margin-bottom:6px;
+}
+.c-rm{
+  font-family:'Syne',sans-serif;font-size:0.58rem;
+  letter-spacing:0.1em;color:var(--muted);background:none;
+  border:none;cursor:pointer;
+}
+.c-rm:hover{color:var(--warm2)}
+.cart-empty-state{
+  padding:5rem 0;text-align:center;
+}
+.cart-empty-icon{
+  font-family:'Cormorant Garamond',serif;
+  font-size:6rem;font-weight:300;font-style:italic;
+  color:var(--cream2);margin-bottom:1.5rem;line-height:1;
+}
+.cart-empty-state p{
+  font-family:'Syne',sans-serif;font-size:0.68rem;
+  letter-spacing:0.15em;color:var(--muted);text-transform:uppercase;
+  margin-bottom:2rem;
+}
+.cart-side{
+  padding:4rem 2.5rem;
+  position:sticky;top:70px;align-self:start;
+}
+.cart-side h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.8rem;font-weight:300;font-style:italic;
+  margin-bottom:2rem;
+}
+.sum-row{
+  display:flex;justify-content:space-between;
+  font-family:'Syne',sans-serif;font-size:0.65rem;
+  letter-spacing:0.08em;color:var(--muted);
+  padding:8px 0;border-bottom:0.5px solid var(--border);
+}
+.sum-total{
+  display:flex;justify-content:space-between;align-items:baseline;
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:300;padding:1.2rem 0;
+}
+.sum-total span:last-child{font-style:italic;color:var(--warm)}
+.pay-section-label{
+  font-family:'Syne',sans-serif;font-size:0.58rem;
+  letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);
+  margin-bottom:0.8rem;margin-top:1.5rem;
+}
+.pay-btns{display:flex;flex-direction:column;gap:8px}
+.pay-btn{
+  width:100%;padding:13px;font-family:'Syne',sans-serif;
+  font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;
+  border:1px solid var(--border);background:none;cursor:pointer;
+  color:var(--ink);transition:all 0.15s;
+}
+.pay-btn:hover{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.pay-btn.main{background:var(--warm);color:var(--white);border-color:var(--warm)}
+.pay-btn.main:hover{background:var(--warm2);border-color:var(--warm2)}
+.pay-fine{
+  font-family:'Syne',sans-serif;font-size:0.58rem;
+  letter-spacing:0.06em;color:var(--muted);
+  margin-top:1.2rem;line-height:1.8;
+}
+
+/* ═══════════════════════════════
+   ABOUT
+═══════════════════════════════ */
+.about-wrap{
+  display:grid;grid-template-columns:1fr 1fr;
+  min-height:calc(100vh - 70px);
+}
+.about-left{
+  padding:6rem 3rem;border-right:0.5px solid var(--border);
+}
+.about-kicker{
+  font-family:'Syne',sans-serif;font-size:0.62rem;
+  letter-spacing:0.25em;text-transform:uppercase;color:var(--warm);
+  margin-bottom:1.5rem;display:flex;align-items:center;gap:10px;
+}
+.about-kicker::before{content:'';width:28px;height:1px;background:var(--warm)}
+.about-left h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:5rem;font-weight:300;line-height:0.92;
+  letter-spacing:0.01em;margin-bottom:2.5rem;
+}
+.about-left h1 em{font-style:italic;color:var(--warm)}
+.about-p{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.05rem;font-weight:300;line-height:1.95;
+  color:var(--muted);margin-bottom:1.2rem;font-style:italic;
+  max-width:520px;
+}
+.about-right{
+  padding:6rem 3rem;background:var(--cream2);
+}
+.about-right h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2rem;font-weight:300;margin-bottom:2rem;
+  padding-bottom:1rem;border-bottom:0.5px solid var(--border);
+}
+.gear-list{display:flex;flex-direction:column;gap:0}
+.gear-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1rem 0;border-bottom:0.5px solid var(--border);
+}
+.gear-type{
+  font-family:'Syne',sans-serif;font-size:0.6rem;
+  letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);
+  width:100px;flex-shrink:0;
+}
+.gear-name{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-weight:400;
+}
+
+/* ═══════════════════════════════
+   ADMIN
+═══════════════════════════════ */
+.admin-lock-screen{
+  min-height:calc(100vh - 70px);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2rem;
+}
+.admin-lock-screen h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3rem;font-weight:300;font-style:italic;
+}
+.lock-field{display:flex;gap:0}
+.lock-field input{
+  font-family:'Syne',sans-serif;font-size:0.75rem;
+  letter-spacing:0.1em;
+  padding:12px 18px;width:220px;
+  border:1px solid var(--border);border-right:none;
+  background:var(--cream);color:var(--ink);outline:none;
+}
+.lock-field input:focus{border-color:var(--ink)}
+.lock-field button{
+  font-family:'Syne',sans-serif;font-size:0.65rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:12px 20px;background:var(--ink);color:var(--cream);
+  border:1px solid var(--ink);cursor:pointer;
+}
+.lock-hint{
+  font-family:'Syne',sans-serif;font-size:0.62rem;
+  letter-spacing:0.1em;color:var(--muted);
+}
+.admin-body{display:none}
+.admin-body.on{display:block}
+.admin-inner{display:grid;grid-template-columns:1fr 440px}
+.admin-form-col{padding:2rem 3rem;border-right:0.5px solid var(--border)}
+.admin-list-col{padding:2rem}
+.a-section{
+  font-family:'Syne',sans-serif;font-size:0.58rem;
+  letter-spacing:0.22em;text-transform:uppercase;color:var(--muted);
+  padding-bottom:0.6rem;border-bottom:0.5px solid var(--border);
+  margin-bottom:1.2rem;
+}
+.upload-zone{
+  border:1px dashed var(--border);padding:2rem;text-align:center;
+  cursor:pointer;transition:all 0.2s;background:var(--cream2);margin-bottom:1rem;
+}
+.upload-zone:hover{border-color:var(--warm);background:rgba(184,149,106,0.06)}
+.upload-zone p{
+  font-family:'Syne',sans-serif;font-size:0.65rem;
+  letter-spacing:0.1em;color:var(--muted);line-height:2;
+}
+.form-2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:0.8rem}
+.f-group{display:flex;flex-direction:column;gap:4px}
+.f-group.full{grid-column:1/-1}
+.f-group label{
+  font-family:'Syne',sans-serif;font-size:0.55rem;
+  letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);
+}
+.f-group input,.f-group select,.f-group textarea{
+  font-family:'Syne',sans-serif;font-size:0.75rem;
+  padding:9px 12px;border:1px solid var(--border);
+  background:var(--cream);color:var(--ink);outline:none;
+  transition:border-color 0.15s;
+}
+.f-group input:focus,.f-group select:focus,.f-group textarea:focus{border-color:var(--ink)}
+.f-group textarea{resize:vertical;min-height:72px}
+.admin-add-btn{
+  font-family:'Syne',sans-serif;font-size:0.68rem;
+  letter-spacing:0.15em;text-transform:uppercase;
+  padding:12px 28px;background:var(--warm);color:var(--white);
+  border:none;cursor:pointer;transition:background 0.15s;margin-top:0.5rem;
+}
+.admin-add-btn:hover{background:var(--warm2)}
+.a-ok{
+  font-family:'Syne',sans-serif;font-size:0.62rem;
+  letter-spacing:0.12em;color:var(--warm);margin-left:14px;
+  display:none;
+}
+.a-photo-row{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:10px 0;border-bottom:0.5px solid var(--border);
+}
+.a-thumb{
+  width:56px;height:42px;background:var(--cream2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.4rem;flex-shrink:0;overflow:hidden;
+}
+.a-info{flex:1}
+.a-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1rem;font-weight:400;
+}
+.a-sub{
+  font-family:'Syne',sans-serif;font-size:0.58rem;
+  letter-spacing:0.08em;color:var(--muted);margin-top:2px;
+}
+.a-tags{display:flex;gap:4px;margin-top:5px;flex-wrap:wrap}
+.a-tag{
+  font-family:'Syne',sans-serif;font-size:0.5rem;
+  letter-spacing:0.08em;padding:2px 7px;
+  border:1px solid var(--border);color:var(--muted);
+}
+.a-del{
+  font-family:'Syne',sans-serif;font-size:0.58rem;
+  letter-spacing:0.1em;padding:5px 12px;
+  border:1px solid rgba(140,99,64,0.3);color:var(--warm2);
+  background:none;cursor:pointer;flex-shrink:0;transition:all 0.15s;
+}
+.a-del:hover{background:var(--warm2);color:white;border-color:var(--warm2)}
+
+/* ═══════════════════════════════
+   PAY MODAL
+═══════════════════════════════ */
+.modal-bg{
+  display:none;position:fixed;inset:0;z-index:700;
+  background:rgba(14,11,8,0.7);align-items:center;justify-content:center;
+}
+.modal-bg.open{display:flex}
+.modal{
+  background:var(--cream);width:460px;overflow:hidden;
+}
+.modal-head{
+  padding:1.8rem 2rem;background:var(--ink2);
+  display:flex;align-items:center;justify-content:space-between;
+}
+.modal-head h3{
+  font-family:'Cormorant Garamond',serif;
+  font-size:1.6rem;font-weight:300;font-style:italic;color:var(--cream);
+}
+.modal-head-x{
+  font-family:'Syne',sans-serif;font-size:0.6rem;
+  letter-spacing:0.15em;color:rgba(248,245,240,0.4);cursor:pointer;
+}
+.modal-body{padding:2rem}
+.modal-amount{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;font-weight:300;font-style:italic;color:var(--warm);
+  margin-bottom:0.4rem;
+}
+.modal-desc{
+  font-family:'Syne',sans-serif;font-size:0.62rem;
+  letter-spacing:0.1em;color:var(--muted);margin-bottom:2rem;
+}
+.m-field{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+.m-field label{
+  font-family:'Syne',sans-serif;font-size:0.55rem;
+  letter-spacing:0.15em;text-transform:uppercase;color:var(--muted);
+}
+.m-field input{
+  font-family:'Syne',sans-serif;font-size:0.78rem;
+  padding:11px 14px;border:1px solid var(--border);
+  background:var(--cream);color:var(--ink);outline:none;
+}
+.m-field input:focus{border-color:var(--ink)}
+.m-2col{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.m-confirm{
+  width:100%;padding:14px;margin-top:1rem;
+  font-family:'Syne',sans-serif;font-size:0.7rem;
+  letter-spacing:0.18em;text-transform:uppercase;
+  background:var(--warm);color:var(--white);
+  border:none;cursor:pointer;transition:background 0.2s;
+}
+.m-confirm:hover{background:var(--warm2)}
+.m-fine{
+  font-family:'Syne',sans-serif;font-size:0.58rem;
+  letter-spacing:0.06em;color:var(--muted);
+  margin-top:0.8rem;text-align:center;line-height:1.8;
+}
+.m-qr{
+  width:120px;height:120px;border:1px solid var(--border);
+  margin:0 auto 1rem;display:flex;align-items:center;justify-content:center;
+  font-size:3rem;
+}
+
+/* TOAST */
+.toast{
+  position:fixed;bottom:2.5rem;right:2.5rem;z-index:800;
+  font-family:'Syne',sans-serif;font-size:0.65rem;
+  letter-spacing:0.12em;
+  padding:14px 22px;background:var(--ink);color:var(--cream);
+  transform:translateY(60px);opacity:0;
+  transition:all 0.35s cubic-bezier(0.25,0.46,0.45,0.94);
+  pointer-events:none;max-width:320px;
+}
+.toast.on{transform:translateY(0);opacity:1}
+
+/* responsive */
+@media(max-width:900px){
+  nav{padding:0 1.5rem}
+  .hero-content{grid-template-columns:1fr;padding:0 1.5rem 3rem}
+  .hero-right{display:none}
+  .gallery-header{padding:5rem 1.5rem 1.5rem;flex-direction:column;align-items:flex-start;gap:0.5rem}
+  .filter-row{padding:1rem 1.5rem}
+  .cart-wrap,.about-wrap,.admin-inner,.lb-grid{grid-template-columns:1fr}
+  .cart-side{position:static;border-top:0.5px solid var(--border)}
+  .featured-strip{grid-template-columns:1fr}
+  .lb-left{min-height:50vh;padding:2rem}
+  .lb-img-wrap{font-size:8rem}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <span class="nav-brand" onclick="show('home')">Qianjun Ma</span>
+  <div class="nav-right">
+    <a class="nav-link" id="nl-gallery" onclick="show('gallery')">作品集</a>
+    <a class="nav-link" id="nl-about" onclick="show('about')">关于</a>
+    <a class="nav-link" id="nl-admin" onclick="show('admin')">管理</a>
+    <button class="lang-btn" onclick="toggleLang()" id="langBtn">EN</button>
+    <button class="nav-cart-btn" onclick="show('cart')">
+      <span id="nl-cart">收藏</span> <span class="cart-pill" id="cartPill">0</span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══ HOME ═══ -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-bg-wrap">
+      <div class="hero-bg-emoji">✈</div>
+    </div>
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <div class="hero-left">
+        <div class="hero-eyebrow" id="h-eyebrow">Aviation Photography · 航空摄影</div>
+        <h1 class="hero-headline">
+          Steel<br><em>Meets</em><br>Sky
+        </h1>
+        <p class="hero-body" id="h-body">
+          <span class="zh">每一次起降之间，是机械与光线短暂的共谋。<br>用镜头定格那些稍纵即逝的高度与速度。</span>
+          <span class="en" style="display:none">Between every takeoff and landing — a fleeting conspiracy<br>of steel, light, and speed. Captured through the lens.</span>
+        </p>
+        <div class="hero-actions">
+          <button class="btn-hero-main" onclick="show('gallery')" id="h-btn1">探索作品集</button>
+          <button class="btn-hero-ghost" onclick="show('about')" id="h-btn2">关于摄影师</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="hero-stat">
+          <div class="hero-stat-num" id="heroNum">0</div>
+          <div class="hero-stat-label" id="hs-works">作品</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">50<span style="font-size:1.5rem;color:var(--warm)">+</span></div>
+          <div class="hero-stat-label" id="hs-airports">机场</div>
+        </div>
+        <div class="hero-stat">
+          <div class="hero-stat-num">8</div>
+          <div class="hero-stat-label" id="hs-years">年</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-scroll" onclick="show('gallery')">
+      <div class="scroll-line"></div>
+      scroll
+    </div>
+  </div>
+
+  <!-- featured strip -->
+  <div class="featured-strip" id="featuredStrip"></div>
+</div>
+
+<!-- ═══ GALLERY ═══ -->
+<div id="page-gallery" class="page">
+  <div class="gallery-header">
+    <div class="gallery-header-left">
+      <h1><span class="zh">作品<em>集</em></span><span class="en" style="display:none">Port<em>folio</em></span></h1>
+      <div class="gallery-count" id="galleryCount"></div>
+    </div>
+  </div>
+  <div class="filter-row">
+    <button class="fbtn on" onclick="filt(this,'all')" id="fb-all">全部</button>
+    <button class="fbtn" onclick="filt(this,'digital')" id="fb-digital">数字版</button>
+    <button class="fbtn" onclick="filt(this,'print')" id="fb-print">印刷版</button>
+  </div>
+  <div class="photo-grid" id="photoGrid"></div>
+</div>
+
+<!-- ═══ CART ═══ -->
+<div id="page-cart" class="page">
+  <div class="cart-wrap">
+    <div class="cart-main">
+      <h1><span class="zh">购物<em>车</em></span><span class="en" style="display:none">My <em>Cart</em></span></h1>
+      <div id="cartItems"></div>
+    </div>
+    <div class="cart-side">
+      <h2><span class="zh">订单摘要</span><span class="en" style="display:none">Order Summary</span></h2>
+      <div id="sumRows"></div>
+      <div class="sum-total">
+        <span style="font-family:'Syne',sans-serif;font-size:0.7rem;letter-spacing:0.1em;text-transform:uppercase" id="sl-total">合计</span>
+        <span id="cartTotalAmt">¥ 0</span>
+      </div>
+      <div class="pay-section-label" id="sl-pay">支付方式</div>
+      <div class="pay-btns">
+        <button class="pay-btn main" onclick="openModal('card')" id="pb-card">信用卡 / Debit Card</button>
+        <button class="pay-btn" onclick="openModal('wechat')">WeChat Pay · 微信支付</button>
+        <button class="pay-btn" onclick="openModal('alipay')">Alipay · 支付宝</button>
+      </div>
+      <div class="pay-fine" id="sl-note">
+        数字版购买后立即发送高清原图至邮箱<br>
+        实体印刷版：3–7 个工作日内顺丰寄出
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ABOUT ═══ -->
+<div id="page-about" class="page">
+  <div class="about-wrap">
+    <div class="about-left">
+      <div class="about-kicker">Qianjun Ma · <span class="zh">航空摄影师</span><span class="en" style="display:none">Aviation Photographer</span></div>
+      <h1>Qianjun<br><em>Ma</em></h1>
+      <p class="about-p zh">在这里填写你的故事——你是什么时候爱上航空摄影的，第一次拍到令自己满意的作品是在哪个机场，哪一班飞机。</p>
+      <p class="about-p zh">关于你对光线的执念，对角度的理解，以及那些凌晨四点扛着三脚架等待黄金时刻的体验。</p>
+      <p class="about-p en" style="display:none">Write your story here — when you fell in love with aviation photography, which airport, which aircraft first made you feel the magic of the lens.</p>
+      <p class="about-p en" style="display:none">Your obsession with light, your instinct for angles, and those 4am mornings hauling a tripod to the fence waiting for the golden moment.</p>
+
+      <div class="platform-links">
+        <div style="font-family:'Syne',sans-serif;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;" class="zh">我的主页</div>
+        <div style="font-family:'Syne',sans-serif;font-size:0.58rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--muted);margin-bottom:0.4rem;" class="en" style="display:none">Find me on</div>
+        <a class="platform-link" href="https://www.planespotters.net" target="_blank" rel="noopener">
+          <span class="platform-link-name">Planespotters.net</span>
+          <span class="platform-link-arrow">↗</span>
+        </a>
+        <a class="platform-link" href="https://www.jetphotos.com" target="_blank" rel="noopener">
+          <span class="platform-link-name">JetPhotos</span>
+          <span class="platform-link-arrow">↗</span>
+        </a>
+        <a class="platform-link" href="https://www.airliners.net" target="_blank" rel="noopener">
+          <span class="platform-link-name">Airliners.net</span>
+          <span class="platform-link-arrow">↗</span>
+        </a>
+      </div>
+    </div>
+    <div class="about-right">
+      <h2><span class="zh">器材清单</span><span class="en" style="display:none">Gear List</span></h2>
+      <div class="gear-list">
+        <div class="gear-row"><span class="gear-type"><span class="zh">机身</span><span class="en" style="display:none">Body</span></span><span class="gear-name">Sony A9 III</span></div>
+        <div class="gear-row"><span class="gear-type"><span class="zh">主力镜头</span><span class="en" style="display:none">Primary</span></span><span class="gear-name">FE 200–600mm f/5.6–6.3 G OSS</span></div>
+        <div class="gear-row"><span class="gear-type"><span class="zh">备用镜头</span><span class="en" style="display:none">Secondary</span></span><span class="gear-name">FE 100–400mm f/4.5–5.6 GM</span></div>
+        <div class="gear-row"><span class="gear-type"><span class="zh">定焦</span><span class="en" style="display:none">Prime</span></span><span class="gear-name">FE 600mm f/4 GM OSS</span></div>
+        <div class="gear-row"><span class="gear-type"><span class="zh">三脚架</span><span class="en" style="display:none">Tripod</span></span><span class="gear-name">Gitzo Systematic GT3543LS</span></div>
+        <div class="gear-row"><span class="gear-type"><span class="zh">云台</span><span class="en" style="display:none">Head</span></span><span class="gear-name">Arca-Swiss Monoball Z1</span></div>
+        <div class="gear-row"><span class="gear-type"><span class="zh">后期</span><span class="en" style="display:none">Post</span></span><span class="gear-name">Lightroom Classic · Capture One</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ ADMIN ═══ -->
+<div id="page-admin" class="page">
+  <div class="admin-lock-screen" id="adminLock">
+    <h2>Qianjun Ma — 管理后台</h2>
+    <div class="lock-field">
+      <input type="password" id="pwIn" placeholder="输入密码" onkeydown="if(event.key==='Enter')chkPW()">
+      <button onclick="chkPW()">进入</button>
+    </div>
+    <div class="lock-hint">演示密码：admin123</div>
+  </div>
+  <div class="admin-body" id="adminBody">
+    <div class="gallery-header" style="padding-top:4rem">
+      <div class="gallery-header-left">
+        <h1>管理<em>后台</em></h1>
+      </div>
+      <button onclick="lockOut()" style="font-family:'Syne',sans-serif;font-size:0.65rem;letter-spacing:0.15em;text-transform:uppercase;padding:10px 20px;border:1px solid var(--border);background:none;cursor:pointer;color:var(--muted)">退出</button>
+    </div>
+    <div class="admin-inner">
+      <div class="admin-form-col">
+        <div class="a-section">添加新照片</div>
+        <div class="upload-zone" onclick="document.getElementById('fUpload').click()">
+          <p>点击上传照片文件<br><span style="font-size:0.58rem;opacity:0.5">JPG · PNG · TIFF — 真实上线后接入云存储自动上传</span></p>
+          <div id="upPrev" style="font-family:'Syne',sans-serif;font-size:0.62rem;color:var(--warm);margin-top:6px"></div>
+          <input type="file" id="fUpload" accept="image/*" style="display:none" onchange="prevFile(this)">
+        </div>
+        <div class="form-2">
+          <div class="f-group"><label>照片标题 *</label><input id="fi-title" placeholder="如：国航B777重降首都"></div>
+          <div class="f-group"><label>拍摄日期</label><input type="date" id="fi-date"></div>
+          <div class="f-group full"><label>拍摄地点</label><input id="fi-location" placeholder="如：北京首都机场 36R 跑道头"></div>
+          <div class="f-group"><label>飞机型号</label><input id="fi-aircraft" placeholder="如：Boeing 777-300ER"></div>
+          <div class="f-group"><label>航空公司</label><input id="fi-airline" placeholder="如：中国国际航空"></div>
+          <div class="f-group"><label>航班号</label><input id="fi-flight" placeholder="如：CA981"></div>
+          <div class="f-group"><label>注册号</label><input id="fi-reg" placeholder="如：B-2087"></div>
+          <div class="f-group"><label>交付年份</label><input id="fi-age" placeholder="如：2019年交付"></div>
+          <div class="f-group"><label>相机机身</label><input id="fi-cam" placeholder="如：Sony A9 III"></div>
+          <div class="f-group"><label>镜头</label><input id="fi-lens" placeholder="如：200-600mm f/5.6-6.3"></div>
+          <div class="f-group"><label>快门速度</label><input id="fi-shutter" placeholder="如：1/1600s"></div>
+          <div class="f-group"><label>光圈</label><input id="fi-ap" placeholder="如：f/6.3"></div>
+          <div class="f-group"><label>ISO</label><input id="fi-iso" placeholder="如：640"></div>
+          <div class="f-group"><label>焦距</label><input id="fi-focal" placeholder="如：600mm"></div>
+          <div class="f-group">
+            <label>销售类型</label>
+            <select id="fi-type">
+              <option value="both">数字 + 实体印刷</option>
+              <option value="digital">仅数字下载</option>
+              <option value="print">仅实体印刷</option>
+            </select>
+          </div>
+          <div class="f-group"><label>数字版价格 (¥)</label><input type="number" id="fi-pd" placeholder="如：298"></div>
+          <div class="f-group full"><label>印刷版价格（格式：A4-398, A3-598, A2-898）</label><input id="fi-pp" placeholder="A4-398, A3-598, A2-898"></div>
+          <div class="f-group full"><label>照片故事</label><textarea id="fi-notes" placeholder="拍摄背景、等待经历、特殊涂装说明..."></textarea></div>
+        </div>
+        <div style="display:flex;align-items:center">
+          <button class="admin-add-btn" onclick="addPhoto()">添加到作品集</button>
+          <span class="a-ok" id="aOk">已添加 ✓</span>
+        </div>
+      </div>
+      <div class="admin-list-col">
+        <div class="a-section" style="display:flex;justify-content:space-between">
+          <span>已有照片</span><span id="aCount">0 张</span>
+        </div>
+        <div id="aList"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lb" id="lb">
+  <div class="lb-close" onclick="closeLb()">关闭 esc</div>
+  <div class="lb-grid">
+    <div class="lb-left"><div class="lb-img-wrap" id="lbImg"></div></div>
+    <div class="lb-right">
+      <div class="lb-issue" id="lbIssue"></div>
+      <h1 class="lb-h1" id="lbH1"></h1>
+      <div class="lb-airline" id="lbAirline"></div>
+      <div class="lb-specs-grid" id="lbSpecs"></div>
+      <div class="lb-divider"></div>
+      <div class="lb-story" id="lbStory"></div>
+      <div class="lb-purchase-label">选择购买方式</div>
+      <div class="lb-opts" id="lbOpts"></div>
+      <button class="lb-add" onclick="addFromLb()">加入购物车</button>
+    </div>
+  </div>
+</div>
+
+<!-- PAY MODAL -->
+<div class="modal-bg" id="modalBg">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="mTitle">支付</h3>
+      <span class="modal-head-x" onclick="closeModal()">关闭</span>
+    </div>
+    <div class="modal-body" id="mBody"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ── cursor ──
+const cur = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cur.style.left = e.clientX + 'px';
+  cur.style.top = e.clientY + 'px';
+});
+document.querySelectorAll('button,a,[onclick]').forEach(el => {
+  el.addEventListener('mouseenter', () => cur.classList.add('expand'));
+  el.addEventListener('mouseleave', () => cur.classList.remove('expand'));
+});
+
+// ── scroll nav ──
+window.addEventListener('scroll', () => {
+  document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+});
+
+// ── LANGUAGE ──
+let lang = 'zh';
+const T = {
+  zh: {
+    gallery: '作品集', about: '关于', admin: '管理', cart: '收藏',
+    all: '全部', digital: '数字版', print: '印刷版',
+    works: '作品', airports: '机场', years: '年',
+    addCart: '加入购物车', added: '已加入',
+    heroBtn1: '探索作品集', heroBtn2: '关于摄影师',
+    countSuffix: '张作品', fromLabel: '数字版',
+    total: '合计', payLabel: '支付方式',
+    note: '数字版购买后立即发送高清原图至邮箱<br>实体印刷版：3–7 个工作日内顺丰寄出',
+    digital_tag: '数字版', print_tag: '印刷版', both_tag: '数字+印刷',
+    viewDetail: '查看详情 →', fromPrint: '起',
+    emptyCart: '购物车是空的', browseBtn: '探索作品集',
+    lbAdd: '加入购物车', selectOpt: '选择购买方式',
+  },
+  en: {
+    gallery: 'Portfolio', about: 'About', admin: 'Admin', cart: 'Cart',
+    all: 'All', digital: 'Digital', print: 'Print',
+    works: 'Works', airports: 'Airports', years: 'Yrs',
+    addCart: 'Add to Cart', added: 'Added',
+    heroBtn1: 'Explore Portfolio', heroBtn2: 'About the Photographer',
+    countSuffix: 'works', fromLabel: 'digital',
+    total: 'Total', payLabel: 'Payment Method',
+    note: 'Digital files delivered to your inbox instantly after purchase.<br>Prints ship within 3–7 business days via SF Express.',
+    digital_tag: 'Digital', print_tag: 'Print', both_tag: 'Digital + Print',
+    viewDetail: 'View Details →', fromPrint: 'from',
+    emptyCart: 'Your cart is empty', browseBtn: 'Explore Portfolio',
+    lbAdd: 'Add to Cart', selectOpt: 'Choose an option',
+  }
+};
+
+function toggleLang() {
+  lang = lang === 'zh' ? 'en' : 'zh';
+  const btn = document.getElementById('langBtn');
+  btn.textContent = lang === 'zh' ? 'EN' : '中文';
+
+  // show/hide .zh and .en spans
+  document.querySelectorAll('.zh').forEach(el => el.style.display = lang === 'zh' ? '' : 'none');
+  document.querySelectorAll('.en').forEach(el => el.style.display = lang === 'en' ? '' : 'none');
+
+  // nav links
+  document.getElementById('nl-gallery').textContent = T[lang].gallery;
+  document.getElementById('nl-about').textContent = T[lang].about;
+  document.getElementById('nl-admin').textContent = T[lang].admin;
+  document.getElementById('nl-cart').textContent = T[lang].cart;
+
+  // hero stats
+  document.getElementById('hs-works').textContent = T[lang].works;
+  document.getElementById('hs-airports').textContent = T[lang].airports;
+  document.getElementById('hs-years').textContent = T[lang].years;
+  document.getElementById('h-btn1').textContent = T[lang].heroBtn1;
+  document.getElementById('h-btn2').textContent = T[lang].heroBtn2;
+
+  // gallery filters
+  document.getElementById('fb-all').textContent = T[lang].all;
+  document.getElementById('fb-digital').textContent = T[lang].digital;
+  document.getElementById('fb-print').textContent = T[lang].print;
+
+  // cart labels
+  document.getElementById('sl-total').textContent = T[lang].total;
+  document.getElementById('sl-pay').textContent = T[lang].payLabel;
+  document.getElementById('sl-note').innerHTML = T[lang].note;
+
+  // re-render dynamic content
+  renderGallery();
+  renderCart();
+  renderFeatured();
+}
+
+// ── DATA ──
+const PW = 'admin123';
+let photos = [
+  {id:1,emoji:'✈️',title:'国航B777 — 金色降落',date:'2024-11-03',
+   location:'北京首都机场 36R',aircraft:'Boeing 777-300ER',
+   airline:'中国国际航空',flight:'CA981',reg:'B-2087',age:'2019年交付',
+   cam:'Sony A9 III',lens:'200-600mm f/5.6-6.3',shutter:'1/1600s',ap:'f/6.3',iso:'640',focal:'600mm',
+   type:'both',pd:298,pp:[{s:'A4',p:398},{s:'A3',p:598},{s:'A2',p:898}],
+   notes:'能见度极佳的金色午后，等了整整三个小时才等到这个角度。北京难得的能见度，整条跑道延伸线清晰可见。'},
+  {id:2,emoji:'🛫',title:'南航A380 — 离地刹那',date:'2024-09-15',
+   location:'广州白云机场 19L',aircraft:'Airbus A380-800',
+   airline:'中国南方航空',flight:'CZ3001',reg:'B-6139',age:'2011年交付',
+   cam:'Canon EOS R3',lens:'100-500mm f/4.5-7.1',shutter:'1/2000s',ap:'f/7.1',iso:'320',focal:'500mm',
+   type:'both',pd:388,pp:[{s:'A4',p:498},{s:'A3',p:698},{s:'A2',p:998}],
+   notes:'A380的四发轰鸣是独一无二的体验。逆光条件下引擎烟雾折射出迷人的光晕，这一帧等了一整个上午。'},
+  {id:3,emoji:'🛩️',title:'厦航737MAX — 暮色归航',date:'2024-08-22',
+   location:'厦门高崎机场 24',aircraft:'Boeing 737-8 MAX',
+   airline:'厦门航空',flight:'MF1838',reg:'B-1308',age:'2023年交付',
+   cam:'Sony A9 III',lens:'600mm f/4 GM OSS',shutter:'1/800s',ap:'f/4',iso:'800',focal:'600mm',
+   type:'digital',pd:258,pp:[],
+   notes:'黄昏最后一抹橙光打在厦航标志性的蓝白橙涂装上。新交付的737 MAX格外纯净，涂装像刚出厂一样。'},
+];
+let cart = [];
+let curPhoto = null, curOpt = null, curFilter = 'all';
+
+// ── NAV ──
+function show(id) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='home'){renderFeatured();document.getElementById('heroNum').textContent=photos.length}
+  if(id==='gallery')renderGallery();
+  if(id==='cart')renderCart();
+  if(id==='admin')renderAList();
+}
+
+// ── FEATURED STRIP ──
+function renderFeatured(){
+  const s=document.getElementById('featuredStrip');
+  const shown=photos.slice(0,3);
+  s.innerHTML=shown.map(p=>`
+    <div class="strip-item" onclick="show('gallery');setTimeout(()=>openLb(${p.id}),100)">
+      <div class="strip-label">${p.airline} · ${p.flight||'—'}</div>
+      <div class="strip-aircraft">${p.aircraft}</div>
+      <div class="strip-location">${p.location}</div>
+      <div class="strip-price">from ¥${p.pd||p.pp[0]?.p||'—'}</div>
+    </div>`).join('');
+}
+
+// ── GALLERY ──
+function filt(el,v){
+  document.querySelectorAll('.fbtn').forEach(b=>b.classList.remove('on'));
+  el.classList.add('on'); curFilter=v; renderGallery();
+}
+function renderGallery(){
+  const list=curFilter==='all'?photos:photos.filter(p=>p.type===curFilter||p.type==='both');
+  const t = T[lang];
+  document.getElementById('galleryCount').textContent=`— ${list.length} ${t.countSuffix}`;
+  document.getElementById('photoGrid').innerHTML=list.map((p,i)=>{
+    const tclass=p.type==='digital'?'tag-d':p.type==='print'?'tag-p':'tag-b';
+    const tlabel=p.type==='digital'?t.digital_tag:p.type==='print'?t.print_tag:t.both_tag;
+    const inCart=cart.some(c=>c.id===p.id);
+    const priceLabel = p.type==='print' ? t.fromPrint : t.fromLabel;
+    return `<div class="photo-card" style="animation-delay:${i*0.04}s" onclick="openLb(${p.id})">
+      <div class="photo-img">
+        <span class="photo-type-tag ${tclass}">${tlabel}</span>
+        <span style="font-size:6rem;pointer-events:none">${p.emoji}</span>
+        <div class="photo-hover-overlay"><span class="hover-cta">${t.viewDetail}</span></div>
+      </div>
+      <div class="photo-info">
+        <div class="photo-aircraft-name">${p.aircraft}</div>
+        <div class="photo-where-when">${p.location} · ${p.date}</div>
+        <div class="photo-foot">
+          <div class="photo-price-tag">¥${p.pd||p.pp[0]?.p||'—'}<small>${priceLabel}</small></div>
+          <button class="quick-add ${inCart?'done':''}" onclick="event.stopPropagation();qadd(${p.id},this)">${inCart?t.added:t.addCart}</button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+}
+function qadd(id,btn){
+  const p=photos.find(x=>x.id===id);
+  if(cart.find(c=>c.id===id)){toast('该照片已在购物车');return}
+  const opt=p.pd?{label:'数字版',price:p.pd}:{label:p.pp[0].s,price:p.pp[0].p};
+  cart.push({...p,opt});
+  btn.textContent='已加入';btn.classList.add('done');
+  updCart();toast(`已加入 — ${p.title}`);
+}
+
+// ── LIGHTBOX ──
+function openLb(id){
+  const p=photos.find(x=>x.id===id); curPhoto=p; curOpt=null;
+  document.getElementById('lbImg').innerHTML=`<span>${p.emoji}</span>`;
+  document.getElementById('lbIssue').textContent=`${p.airline} · ${p.flight}`;
+  document.getElementById('lbH1').innerHTML=`${p.title.split('—')[0].trim()}<em>${p.title.includes('—')?'— '+p.title.split('—')[1].trim():''}</em>`;
+  document.getElementById('lbAirline').textContent=`${p.aircraft} · ${p.reg} · ${p.age}`;
+  document.getElementById('lbSpecs').innerHTML=`
+    <div class="lb-spec"><div class="lb-spec-k">拍摄地点</div><div class="lb-spec-v">${p.location}</div></div>
+    <div class="lb-spec"><div class="lb-spec-k">拍摄日期</div><div class="lb-spec-v">${p.date}</div></div>
+    <div class="lb-spec"><div class="lb-spec-k">相机</div><div class="lb-spec-v">${p.cam}</div></div>
+    <div class="lb-spec"><div class="lb-spec-k">镜头</div><div class="lb-spec-v">${p.lens}</div></div>
+    <div class="lb-spec"><div class="lb-spec-k">快门</div><div class="lb-spec-v">${p.shutter}</div></div>
+    <div class="lb-spec"><div class="lb-spec-k">光圈</div><div class="lb-spec-v">${p.ap}</div></div>
+    <div class="lb-spec"><div class="lb-spec-k">ISO</div><div class="lb-spec-v">${p.iso}</div></div>
+    <div class="lb-spec"><div class="lb-spec-k">焦距</div><div class="lb-spec-v">${p.focal}</div></div>`;
+  document.getElementById('lbStory').textContent=p.notes;
+  let opts=[];
+  if(p.pd) opts.push({label:'数字高清下载',price:p.pd});
+  p.pp.forEach(x=>opts.push({label:`实体印刷 ${x.s}`,price:x.p}));
+  p._opts=opts;
+  document.getElementById('lbOpts').innerHTML=opts.map((o,i)=>`
+    <div class="lb-opt ${i===0?'sel':''}" onclick="selOpt(this,${i})" data-i="${i}">
+      <span class="lb-opt-name">${o.label}</span>
+      <span class="lb-opt-price">¥${o.price}</span>
+    </div>`).join('');
+  if(opts.length) curOpt=opts[0];
+  // update static lightbox labels
+  document.querySelector('.lb-purchase-label').textContent = T[lang].selectOpt;
+  document.querySelector('.lb-add').textContent = T[lang].lbAdd;
+  document.getElementById('lb').classList.add('open');
+  document.body.style.overflow='hidden';
+}
+function selOpt(el,i){
+  document.querySelectorAll('.lb-opt').forEach(o=>o.classList.remove('sel'));
+  el.classList.add('sel'); curOpt=curPhoto._opts[i];
+}
+function addFromLb(){
+  if(!curOpt){toast('请选择购买选项');return}
+  if(cart.find(c=>c.id===curPhoto.id&&c.opt.label===curOpt.label)){toast('该选项已在购物车');return}
+  cart.push({...curPhoto,opt:curOpt});
+  updCart(); toast(`已加入 — ${curPhoto.title} · ${curOpt.label}`); closeLb();
+}
+function closeLb(){
+  document.getElementById('lb').classList.remove('open');
+  document.body.style.overflow='';
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb();});
+
+// ── CART ──
+function renderCart(){
+  const c=document.getElementById('cartItems');
+  const t=T[lang];
+  if(!cart.length){
+    c.innerHTML=`<div class="cart-empty-state">
+      <div class="cart-empty-icon">✈</div>
+      <p>${t.emptyCart}</p>
+      <button class="btn-hero-main" onclick="show('gallery')" style="margin-top:1rem">${t.browseBtn}</button>
+    </div>`;
+    document.getElementById('sumRows').innerHTML='';
+    document.getElementById('cartTotalAmt').textContent='¥ 0';
+    return;
+  }
+  c.innerHTML=cart.map((item,i)=>`
+    <div class="c-item">
+      <div class="c-thumb"><span style="font-size:2rem">${item.emoji}</span></div>
+      <div class="c-info">
+        <h4>${item.title}</h4>
+        <p>${item.aircraft} · ${item.date}</p>
+        <span class="c-type-tag">${item.opt.label}</span>
+      </div>
+      <div class="c-right">
+        <div class="c-price">¥${item.opt.price}</div>
+        <button class="c-rm" onclick="rmCart(${i})">${lang==='zh'?'移除':'Remove'}</button>
+      </div>
+    </div>`).join('');
+  const total=cart.reduce((s,c)=>s+c.opt.price,0);
+  document.getElementById('sumRows').innerHTML=cart.map(c=>
+    `<div class="sum-row"><span>${c.title}</span><span>¥${c.opt.price}</span></div>`).join('');
+  document.getElementById('cartTotalAmt').textContent=`¥ ${total}`;
+}
+function rmCart(i){cart.splice(i,1);updCart();renderCart();}
+function updCart(){
+  const el=document.getElementById('cartPill');
+  el.textContent=cart.length;
+  cart.length?el.classList.add('on'):el.classList.remove('on');
+}
+
+// ── PAYMENT MODAL ──
+function openModal(m){
+  if(!cart.length){toast('购物车是空的');return}
+  const total=cart.reduce((s,c)=>s+c.opt.price,0);
+  const titles={card:'信用卡支付',wechat:'微信支付',alipay:'支付宝'};
+  document.getElementById('mTitle').textContent=titles[m];
+  let b=`<div class="modal-amount">¥ ${total}</div>
+    <div class="modal-desc">${cart.length} 件 · 付款完成后下载链接发至邮箱</div>`;
+  if(m==='card'){
+    b+=`<div class="m-field"><label>持卡人</label><input placeholder="Name on Card"></div>
+    <div class="m-field"><label>卡号</label><input placeholder="1234 5678 9012 3456"></div>
+    <div class="m-2col">
+      <div class="m-field"><label>有效期</label><input placeholder="MM / YY"></div>
+      <div class="m-field"><label>CVV</label><input placeholder="123"></div>
+    </div>
+    <div class="m-field"><label>邮箱（接收下载链接）</label><input type="email" placeholder="your@email.com"></div>`;
+  } else {
+    b+=`<div class="m-qr">${m==='wechat'?'🟩':'🟦'}</div>
+    <p style="font-family:'Syne',sans-serif;font-size:0.62rem;letter-spacing:0.08em;color:var(--muted);text-align:center;margin-bottom:1.5rem">扫描二维码完成支付（接入API后显示真实收款码）</p>
+    <div class="m-field"><label>邮箱（接收下载链接）</label><input type="email" placeholder="your@email.com"></div>`;
+  }
+  b+=`<button class="m-confirm" onclick="confirmPay()">确认支付 ¥ ${total}</button>
+    <div class="m-fine">支付即代表同意服务条款 · 数字版不支持退款 · 印刷版发货前可取消</div>`;
+  document.getElementById('mBody').innerHTML=b;
+  document.getElementById('modalBg').classList.add('open');
+}
+function closeModal(){document.getElementById('modalBg').classList.remove('open')}
+function confirmPay(){
+  closeModal();cart=[];updCart();renderCart();
+  toast('支付成功 — 下载链接已发送至您的邮箱 ✓');
+}
+
+// ── ADMIN ──
+let unlocked=false;
+function chkPW(){
+  if(document.getElementById('pwIn').value===PW){
+    unlocked=true;
+    document.getElementById('adminLock').style.display='none';
+    document.getElementById('adminBody').classList.add('on');
+    renderAList();
+  } else toast('密码错误');
+}
+function lockOut(){
+  unlocked=false;
+  document.getElementById('adminLock').style.display='flex';
+  document.getElementById('adminBody').classList.remove('on');
+  document.getElementById('pwIn').value='';
+}
+function prevFile(inp){
+  if(inp.files&&inp.files[0])
+    document.getElementById('upPrev').textContent='已选：'+inp.files[0].name;
+}
+function parsePP(s){
+  if(!s.trim())return[];
+  return s.split(',').map(x=>{const p=x.trim().split('-');return p.length<2?null:{s:p[0].trim(),p:parseInt(p[1])||0}}).filter(Boolean);
+}
+function addPhoto(){
+  const title=document.getElementById('fi-title').value.trim();
+  if(!title){toast('请填写照片标题');return}
+  const emojis=['✈️','🛫','🛬','🛩️','🚁'];
+  const p={
+    id:Date.now(),emoji:emojis[Math.floor(Math.random()*emojis.length)],title,
+    date:document.getElementById('fi-date').value||'未填写',
+    location:document.getElementById('fi-location').value||'',
+    aircraft:document.getElementById('fi-aircraft').value||'',
+    airline:document.getElementById('fi-airline').value||'',
+    flight:document.getElementById('fi-flight').value||'',
+    reg:document.getElementById('fi-reg').value||'',
+    age:document.getElementById('fi-age').value||'',
+    cam:document.getElementById('fi-cam').value||'',
+    lens:document.getElementById('fi-lens').value||'',
+    shutter:document.getElementById('fi-shutter').value||'',
+    ap:document.getElementById('fi-ap').value||'',
+    iso:document.getElementById('fi-iso').value||'',
+    focal:document.getElementById('fi-focal').value||'',
+    type:document.getElementById('fi-type').value,
+    pd:parseInt(document.getElementById('fi-pd').value)||0,
+    pp:parsePP(document.getElementById('fi-pp').value),
+    notes:document.getElementById('fi-notes').value||'',
+  };
+  photos.unshift(p);
+  ['fi-title','fi-date','fi-location','fi-aircraft','fi-airline','fi-flight','fi-reg','fi-age',
+   'fi-cam','fi-lens','fi-shutter','fi-ap','fi-iso','fi-focal','fi-pd','fi-pp','fi-notes']
+    .forEach(id=>{document.getElementById(id).value=''});
+  document.getElementById('upPrev').textContent='';
+  const ok=document.getElementById('aOk');
+  ok.style.display='inline'; setTimeout(()=>ok.style.display='none',2500);
+  renderAList(); toast(`已添加：${title}`);
+}
+function delPhoto(id){
+  if(!confirm('确定删除？此操作不可撤销。'))return;
+  photos=photos.filter(p=>p.id!==id);
+  cart=cart.filter(c=>c.id!==id);
+  updCart(); renderAList(); toast('已删除');
+}
+function renderAList(){
+  if(!unlocked)return;
+  document.getElementById('aCount').textContent=photos.length+' 张';
+  document.getElementById('aList').innerHTML=photos.map(p=>`
+    <div class="a-photo-row">
+      <div class="a-thumb"><span style="font-size:1.3rem">${p.emoji}</span></div>
+      <div class="a-info">
+        <div class="a-title">${p.title}</div>
+        <div class="a-sub">${p.aircraft} · ${p.location}</div>
+        <div class="a-tags">
+          ${p.cam?`<span class="a-tag">${p.cam}</span>`:''}
+          ${p.shutter?`<span class="a-tag">${p.shutter}</span>`:''}
+          ${p.pd?`<span class="a-tag">数字 ¥${p.pd}</span>`:''}
+          ${p.pp.length?`<span class="a-tag">印刷 ¥${p.pp[0].p}起</span>`:''}
+        </div>
+      </div>
+      <button class="a-del" onclick="delPhoto(${p.id})">删除</button>
+    </div>`).join('');
+}
+
+// ── TOAST ──
+let tt;
+function toast(msg){
+  const el=document.getElementById('toast');
+  el.textContent=msg; el.classList.add('on');
+  clearTimeout(tt); tt=setTimeout(()=>el.classList.remove('on'),3000);
+}
+
+// init
+document.getElementById('heroNum').textContent=photos.length;
+renderFeatured();
+</script>
+</body>
+</html>
